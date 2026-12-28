@@ -1,0 +1,29 @@
+[package]
+name = "cadmium-export"
+description = "Texture export: channel encoding, output naming, padding and file writing."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+cadmium-compositor.workspace = true
+cadmium-document.workspace = true
+cadmium-image-io.workspace = true
+cadmium-material.workspace = true
+cadmium-mesh.workspace = true
+cadmium-painting.workspace = true
+flate2.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+cadmium-project-io.workspace = true
+gltf.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

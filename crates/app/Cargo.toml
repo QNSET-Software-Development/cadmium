@@ -1,0 +1,56 @@
+[package]
+name = "cadmium-app"
+description = "The desktop application: the egui window, panels and input around cadmium-core."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+default-run = "cadmium"
+
+[[bin]]
+name = "cadmium"
+path = "src/main.rs"
+
+# The headless modes (--snapshot, --serve) as a console program: it prints to the terminal.
+[[bin]]
+name = "cadmium-cli"
+path = "src/cli.rs"
+
+[dependencies]
+cadmium-core.workspace = true
+cadmium-document.workspace = true
+cadmium-export.workspace = true
+cadmium-gpu.workspace = true
+cadmium-gpu-compositor.workspace = true
+cadmium-graph.workspace = true
+cadmium-image-io.workspace = true
+cadmium-material.workspace = true
+cadmium-mesh.workspace = true
+cadmium-painting.workspace = true
+cadmium-plugins.workspace = true
+cadmium-procedural.workspace = true
+cadmium-renderer.workspace = true
+glam.workspace = true
+log.workspace = true
+pollster.workspace = true
+env_logger.workspace = true
+serde_json.workspace = true
+ron.workspace = true
+eframe.workspace = true
+egui.workspace = true
+skrifa.workspace = true
+wgpu.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"

@@ -1,0 +1,5 @@
+# Magnesium, the plugins' language, is C that Microsoft's compiler cannot build: on Windows it is
+# built with clang-cl, which comes with LLVM (https://llvm.org, or `winget install LLVM.LLVM`).
+# Set the variable yourself when LLVM is somewhere else.
+[env]
+CC_x86_64_pc_windows_msvc = { value = 'C:\Program Files\LLVM\bin\clang-cl.exe', force = false }

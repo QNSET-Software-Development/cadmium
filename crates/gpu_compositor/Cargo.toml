@@ -1,0 +1,30 @@
+[package]
+name = "cadmium-gpu-compositor"
+description = "GPU (wgpu compute) evaluation of layer stacks, masks and generators; matches the CPU reference compositor."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+cadmium-baking.workspace = true
+cadmium-compositor.workspace = true
+cadmium-document.workspace = true
+cadmium-graph.workspace = true
+cadmium-material.workspace = true
+cadmium-mesh.workspace = true
+cadmium-painting.workspace = true
+cadmium-procedural.workspace = true
+bytemuck.workspace = true
+glam.workspace = true
+half.workspace = true
+log.workspace = true
+wgpu.workspace = true
+cadmium-gpu.workspace = true
+
+[dev-dependencies]
+pollster.workspace = true
+
+[lints]
+workspace = true

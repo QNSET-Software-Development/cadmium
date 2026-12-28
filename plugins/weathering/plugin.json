@@ -1,0 +1,11 @@
+{
+  "id": "example.weathering",
+  "name": "Weathering",
+  "version": "1.0.0",
+  "author": "The Cadmium authors",
+  "description": "Worn edges and dirt in one go, and a mask of chipped paint. An example: a panel, an entry of the menu and a ready-made graph.",
+  "license": "MIT",
+  "api": 1,
+  "main": "main.mg",
+  "permissions": ["edit"]
+}

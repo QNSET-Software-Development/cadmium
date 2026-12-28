@@ -1,0 +1,19 @@
+[package]
+name = "cadmium-procedural"
+description = "Procedural noise and mesh-map-driven generators (edge wear, dirt, directional, gradients)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

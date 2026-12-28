@@ -1,0 +1,27 @@
+[package]
+name = "cadmium-mesh"
+description = "Geometry, UVs, stable mesh identity, scene import, validation and BVH ray queries."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+cadmium-paths.workspace = true
+glam.workspace = true
+bevy_mikktspace.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+gltf.workspace = true
+tobj.workspace = true
+ufbx.workspace = true
+openusd.workspace = true
+log.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

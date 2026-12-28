@@ -1,0 +1,127 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.96"
+# The text is in LICENSE.
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+# Internal crates
+cadmium-mesh = { path = "crates/mesh" }
+cadmium-material = { path = "crates/material" }
+cadmium-painting = { path = "crates/painting" }
+cadmium-document = { path = "crates/document" }
+cadmium-project-io = { path = "crates/project_io" }
+cadmium-image-io = { path = "crates/image_io" }
+cadmium-gpu = { path = "crates/gpu" }
+cadmium-renderer = { path = "crates/renderer" }
+cadmium-compositor = { path = "crates/compositor" }
+cadmium-export = { path = "crates/export" }
+cadmium-procedural = { path = "crates/procedural" }
+cadmium-graph = { path = "crates/graph" }
+cadmium-baking = { path = "crates/baking" }
+cadmium-gpu-compositor = { path = "crates/gpu_compositor" }
+cadmium-plugins = { path = "crates/plugins" }
+cadmium-paths = { path = "crates/paths" }
+cadmium-core = { path = "crates/core" }
+
+# Third party (pinned through Cargo.lock)
+bevy_mikktspace = "1.0"
+glam = { version = "0.34", features = ["serde", "bytemuck"] }
+serde = { version = "1.0", features = ["derive", "rc"] }
+# (`float_roundtrip`: a number read back is the one that was written, to the last bit.)
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+ron = "0.12"
+ciborium = "0.2"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+thiserror = "2.0"
+bytemuck = { version = "1.25", features = ["derive"] }
+gltf = { version = "1.4", default-features = false, features = ["import", "utils", "names"] }
+tobj = { version = "4.0", default-features = false }
+ufbx = "0.11"
+openusd = "0.8"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "tga", "tiff", "hdr", "exr"] }
+# The encoders `image` itself uses, for writing an image a band of rows at a time.
+png = "0.18"
+tiff = "0.11"
+# (Both come with `image`: grey EXR files, which it does not read, and writing them in bands.)
+exr = { version = "1.74", default-features = false }
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
+# SVG files and text, drawn as pictures (with `epaint_default_fonts`, the fonts egui brings, for
+# text when the computer has none).
+# (Its feature `system-fonts` would bring a reader of fontconfig files; the font folders are read
+# without one.)
+resvg = { version = "0.48", default-features = false, features = ["text", "memmap-fonts", "raster-images"] }
+fontdb = { version = "0.24", default-features = false, features = ["std", "fs", "memmap"] }
+epaint_default_fonts = "0.36"
+sha2 = "0.11"
+uuid = { version = "1", features = ["v4", "serde"] }
+log = "0.4"
+env_logger = "0.11"
+wgpu = "30"
+pollster = "0.4"
+half = "2.7"
+rfd = "0.17"
+eframe = { version = "0.36", default-features = false, features = ["wgpu", "default_fonts", "accesskit"] }
+egui = "0.36"
+# The font reader egui uses (the same version, already in the lock file): system fonts are
+# checked with it before they are handed to egui, which panics on a font it cannot read.
+skrifa = "0.44"
+# The language plugins are written in, with the versions of what they need and the functions of
+# mathematics that come out the same on every computer. (Its C sources are built with clang-cl on
+# Windows: see .cargo/config.toml.)
+magnesium = { git = "https://github.com/QNSET-Software-Development/magnesium", tag = "v1.3.1" }
+semver = { version = "1.0", features = ["serde"] }
+libm = "0.2"
+tempfile = "3"
+proptest = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"
+
+[profile.dev]
+# Painting and BVH code is unusably slow unoptimized; keep debug info but optimize.
+opt-level = 1
+
+# The per-texel hot paths stay fast in debug builds (a large brush otherwise stalls the UI).
+[profile.dev.package.cadmium-painting]
+opt-level = 3
+
+[profile.dev.package.cadmium-compositor]
+opt-level = 3
+
+[profile.dev.package.cadmium-mesh]
+opt-level = 3
+
+[profile.dev.package.cadmium-baking]
+opt-level = 3
+
+[profile.dev.package.cadmium-renderer]
+opt-level = 3
+
+[profile.dev.package.cadmium-procedural]
+opt-level = 3
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.test]
+opt-level = 2
+
+# What tools/package.ps1 builds for a release: as fast as release and a good deal smaller, but slow to build.
+[profile.dist]
+inherits = "release"
+lto = "fat"
+codegen-units = 1

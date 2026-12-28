@@ -1,0 +1,11 @@
+{
+  "id": "example.exchange",
+  "name": "Exchange",
+  "version": "1.0.0",
+  "author": "The Cadmium authors",
+  "description": "Opens STL models, and writes Godot materials with an export. An example of an importer and an exporter.",
+  "license": "MIT",
+  "api": 1,
+  "main": "main.mg",
+  "permissions": ["edit", "projects"]
+}

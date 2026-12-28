@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cadmium"
+version = "0.0.1"
+description = "Drive the Cadmium texture painter from Python (headless pipeline scripting)."
+requires-python = ">=3.9"
+license = { text = "MIT" }
+readme = "README.md"
+
+[tool.setuptools]
+packages = ["cadmium"]

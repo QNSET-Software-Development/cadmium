@@ -1,0 +1,21 @@
+[package]
+name = "cadmium-graph"
+description = "Procedural graphs: patterns, masks and filters built of nodes, and the program they are evaluated by."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+cadmium-material.workspace = true
+cadmium-painting.workspace = true
+cadmium-procedural.workspace = true
+glam.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

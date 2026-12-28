@@ -1,0 +1,19 @@
+[package]
+name = "cadmium-baking"
+description = "Mesh-map baking (ambient occlusion, curvature, thickness) and per-texel surface attributes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+cadmium-document.workspace = true
+cadmium-image-io.workspace = true
+cadmium-material.workspace = true
+cadmium-mesh.workspace = true
+cadmium-painting.workspace = true
+glam.workspace = true
+
+[lints]
+workspace = true

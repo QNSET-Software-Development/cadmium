@@ -1,0 +1,7 @@
+/target
+*.cdproj.tmp
+/tests/golden/actual
+/out
+/demo
+/release
+__pycache__/

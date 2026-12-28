@@ -1,0 +1,11 @@
+{
+  "id": "example.rivets",
+  "name": "Rivets",
+  "version": "1.0.0",
+  "author": "The Cadmium authors",
+  "description": "A tool that sets rivets in a row along a stroke. An example of a tool with settings.",
+  "license": "MIT",
+  "api": 1,
+  "main": "main.mg",
+  "permissions": ["edit"]
+}
